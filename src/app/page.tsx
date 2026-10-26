@@ -105,18 +105,19 @@ export default function Home() {
       </section>
 
       {/* Classes */}
-      <section id="classes" className="bg-cream py-12 md:py-16">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
+      {/* On desktop the section is one screen tall and the two card rows share what the heading leaves. */}
+      <section id="classes" className="bg-cream py-12 md:py-16 lg:flex lg:h-svh lg:min-h-[640px] lg:flex-col">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:flex lg:min-h-0 lg:w-full lg:flex-1 lg:flex-col">
           <h2 className="text-4xl font-bold text-olive md:text-5xl">Classes for Every Level</h2>
           <p className="mt-2 text-lg">Private or group sessions on request. Tap a class to book it.</p>
-          <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-2 gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-3 lg:grid-rows-2">
             {classes.map((c) => (
-              <li key={c.name}>
+              <li key={c.name} className="lg:min-h-0">
                 <a
                   href={wa(`a ${c.name} class`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/3]"
+                  className="group relative block aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-auto lg:h-full"
                 >
                   <Image src={c.img} alt="" fill sizes="(min-width:1024px) 33vw, 50vw" className={`object-cover ${c.position} transition-transform duration-500 group-hover:scale-105`} />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden="true" />
@@ -137,11 +138,11 @@ export default function Home() {
       </section>
 
       {/* One Day Healing Retreat */}
-      <section id="retreat" className="grid bg-olive text-white lg:grid-cols-2">
+      <section id="retreat" className="grid bg-olive text-white lg:min-h-svh lg:grid-cols-2">
         <div className="relative aspect-[16/9] lg:aspect-auto">
           <Image src="/images/about.webp" alt="Teacher leading a singing bowl meditation in the garden shala" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[60%_center]" />
         </div>
-        <div className={`${splitText} lg:pl-12`}>
+        <div className={`${splitText} lg:self-center lg:pl-12`}>
           <h2 className="text-4xl font-bold text-gold md:text-5xl">One Day Healing Retreat</h2>
           <p className="mt-3 text-lg text-white/90">A full day to reconnect body, mind and spirit.</p>
           <ol className="mt-6 grid gap-2 sm:grid-flow-col sm:grid-rows-3">
@@ -162,8 +163,8 @@ export default function Home() {
       </section>
 
       {/* Access Bars */}
-      <section id="access-bars" className="grid bg-sage-soft lg:grid-cols-2">
-        <div className={`${splitText} order-2 lg:order-1 lg:justify-self-end lg:pr-12`}>
+      <section id="access-bars" className="grid bg-sage-soft lg:min-h-svh lg:grid-cols-2">
+        <div className={`${splitText} order-2 lg:order-1 lg:self-center lg:justify-self-end lg:pr-12`}>
           <h2 className="text-4xl font-bold text-olive md:text-5xl">Private Access Bars Therapy</h2>
           <p className="mt-3 text-lg">
             A gentle touch therapy on 32 points of the head, guiding body and mind into deep relaxation.
@@ -189,24 +190,32 @@ export default function Home() {
       </section>
 
       {/* Teachers */}
-      <section id="teachers" className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-4 lg:gap-4">
-        <div>
+      {/* On desktop the section is one screen tall and the cards take what the heading leaves. */}
+      <section id="teachers" className="py-12 md:py-16 lg:flex lg:h-svh lg:min-h-[640px] lg:flex-col">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:flex lg:min-h-0 lg:w-full lg:flex-1 lg:flex-col">
           <h2 className="text-4xl font-bold text-olive md:text-5xl">Meet Our Teachers</h2>
-          <p className="mt-3 text-lg">Certified local teachers who adapt every class to you.</p>
+          <p className="mt-2 text-lg">Certified local teachers who adapt every class to you.</p>
+          <ul className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:min-h-0 lg:flex-1">
+            {teachers.map((t) => (
+              <li key={t.name} className="flex w-[75%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-cream sm:w-auto lg:min-h-0">
+                <div className="relative aspect-[4/5] lg:aspect-auto lg:min-h-0 lg:flex-1">
+                  <Image src={t.img} alt={`Portrait of ${t.name}`} fill sizes="(min-width:1440px) 456px, (min-width:640px) 33vw, 75vw" className={`object-cover ${t.position}`} />
+                  <span className="absolute top-3 left-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-olive-deep">{t.cred}</span>
+                </div>
+                <div className="p-4 sm:p-5">
+                  <h3 className="text-2xl font-bold text-olive sm:text-3xl">{t.name}</h3>
+                  <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={`${t.name} teaches`}>
+                    {t.styles.map((style) => (
+                      <li key={style} className="rounded-full bg-sage-soft px-3 py-1 text-xs font-medium text-olive">
+                        {style}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-span-3">
-          {teachers.map((t) => (
-            <li key={t.name} className="w-[75%] shrink-0 snap-start overflow-hidden rounded-2xl bg-cream sm:w-auto">
-              <div className="relative aspect-square">
-                <Image src={t.img} alt={`Portrait of ${t.name}`} fill sizes="(min-width:1024px) 336px, (min-width:640px) 33vw, 75vw" className={`object-cover ${t.position}`} />
-              </div>
-              <div className="p-4">
-                <h3 className="text-2xl font-bold text-olive">{t.name}</h3>
-                <p className="text-sm">{t.role}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* Testimonials */}
@@ -221,12 +230,13 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="bg-cream">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-2 lg:gap-12">
-          <div>
+      {/* Fills the screen above the footer, so the reviews section never peeks in when scrolled to the bottom. */}
+      <section id="contact" className="flex min-h-[calc(100svh-var(--footer-h,100svh))] bg-cream">
+        <div className="mx-auto grid w-full max-w-[1440px] gap-6 px-4 pt-10 pb-4 sm:px-6 md:pt-12 md:pb-6 lg:grid-cols-2 lg:gap-12">
+          <div className="lg:flex lg:flex-col lg:justify-center">
             <h2 className="text-4xl font-bold text-olive md:text-5xl">Plan Your Visit</h2>
-            <p className="mt-3 text-lg">Message us and we&apos;ll set up your class or retreat.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <p className="mt-2 text-lg">Message us and we&apos;ll set up your class or retreat.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
               <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
                 <WhatsAppIcon className="size-4" /> WhatsApp
               </a>
@@ -237,15 +247,15 @@ export default function Home() {
                 <Mail className="size-4" aria-hidden="true" /> Email us
               </a>
             </div>
-            <dl className="mt-8 grid gap-x-8 sm:grid-cols-2">
+            <dl className="mt-5 grid gap-x-8 sm:grid-cols-2">
               {distances.map(([place, time]) => (
-                <div key={place} className="flex items-baseline justify-between gap-4 border-b border-olive/15 py-3">
+                <div key={place} className="flex items-baseline justify-between gap-4 border-b border-olive/15 py-2">
                   <dt className="text-sm">{place}</dt>
                   <dd className="font-heading text-xl font-bold text-olive tabular-nums">{time}</dd>
                 </div>
               ))}
             </dl>
-            <a href={contact.maps} target="_blank" rel="noopener noreferrer" className="mt-5 flex min-h-11 items-center gap-2 text-sm hover:text-olive">
+            <a href={contact.maps} target="_blank" rel="noopener noreferrer" className="mt-2 flex min-h-11 items-center gap-2 text-sm hover:text-olive">
               <MapPin className="size-4 shrink-0 text-olive" aria-hidden="true" /> {contact.address}
             </a>
           </div>

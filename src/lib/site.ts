@@ -32,9 +32,10 @@ export const nav = [
 ];
 
 // Each photo is used once on the page; these two are not reused below.
+// `small` is a full-height crop around the same focal point for phones.
 export const heroSlides = [
-  { src: "/images/slide6.webp", position: "object-[50%_40%]" },
-  { src: "/images/slide5.webp", position: "object-[62%_center]" },
+  { src: "/images/slide6.webp", small: "/images/slide6-sm.webp", position: "object-[50%_40%]" },
+  { src: "/images/slide5.webp", small: "/images/slide5-sm.webp", position: "object-[62%_center]" },
 ];
 
 export const classes = [
@@ -64,9 +65,9 @@ export const accessBarsBenefits = [
 
 // object-position keeps each face near the same height in the card.
 export const teachers = [
-  { name: "Anandinii Ayu", role: "E-RYT 250 · Vinyasa, Tantra, Yin, Therapy", img: "/images/ayu2.webp", position: "object-[50%_30%]" },
-  { name: "Komang Sudana", role: "E-RYT 200 · Vinyasa, Power, Tantra, Yin", img: "/images/komang_sudana.webp", position: "object-[42%_15%]" },
-  { name: "Putu Sudiada", role: "Hatha Yoga · 5+ years teaching", img: "/images/putu_sudiada.webp", position: "object-[50%_25%]" },
+  { name: "Anandinii Ayu", cred: "E-RYT 250", styles: ["Vinyasa", "Tantra", "Yin", "Therapy"], img: "/images/ayu2.webp", position: "object-[50%_30%]" },
+  { name: "Komang Sudana", cred: "E-RYT 200", styles: ["Vinyasa", "Power", "Tantra", "Yin"], img: "/images/komang_sudana.webp", position: "object-[42%_15%]" },
+  { name: "Putu Sudiada", cred: "5+ years teaching", styles: ["Hatha"], img: "/images/putu_sudiada.webp", position: "object-[50%_25%]" },
 ];
 
 export const testimonials = [

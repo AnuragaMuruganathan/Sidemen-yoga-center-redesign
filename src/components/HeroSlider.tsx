@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { Pause, Play } from "lucide-react";
 import { heroSlides } from "@/lib/site";
 
@@ -25,19 +25,26 @@ export default function HeroSlider() {
   return (
     <>
       <div className="absolute inset-0" aria-hidden="true">
-        {heroSlides.slice(0, mounted).map((slide, i) => (
-          <Image
-            key={slide.src}
-            src={slide.src}
-            alt=""
-            fill
-            priority={i === 0}
-            sizes="100vw"
-            className={`object-cover ${slide.position} transition-opacity duration-[1500ms] ease-in-out ${
+        {heroSlides.slice(0, mounted).map((slide, i) => {
+          // Phones get a smaller crop; the first slide loads eagerly as the likely LCP image.
+          const { props } = getImageProps({
+            src: slide.src,
+            alt: "",
+            fill: true,
+            sizes: "100vw",
+            loading: i === 0 ? "eager" : "lazy",
+            fetchPriority: i === 0 ? "high" : "auto",
+            className: `object-cover ${slide.position} transition-opacity duration-[1500ms] ease-in-out ${
               i === index ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
+            }`,
+          });
+          return (
+            <picture key={slide.src}>
+              <source media="(max-width: 640px)" srcSet={slide.small} />
+              <img {...props} alt="" />
+            </picture>
+          );
+        })}
       </div>
       {count > 1 && (
         <button
